@@ -11,7 +11,10 @@
   <meta property="og:title" content="miksapropiedades — La agencia naranja de La Serena y Coquimbo" />
   <meta property="og:description" content="Compra, venta y arriendo de propiedades en La Serena y Coquimbo. Departamentos, casas, terrenos y proyectos nuevos con asesoría cercana." />
   <meta property="og:locale" content="es_CL" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E8631A'/%3E%3Cpath d='M7 15l9-7 9 7v9a1 1 0 01-1 1H8a1 1 0 01-1-1z' fill='white'/%3E%3C/svg%3E" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32" />
+<link rel="icon" type="image/png" href="img/favicon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="img/favicon-180.png" />
   <meta name="theme-color" content="#F58635" />
   <link rel="preload" href="vendor/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
@@ -55,14 +58,20 @@
     .nav-link:hover { color:#A34D0A; }
     .nav-link:hover::after { width: 100%; }
 
-    /* ── Hero overlay ── */
-    .hero-overlay {
+    /* ── Hero background ── */
+    .hero-bg {
       background: linear-gradient(
         130deg,
-        rgba(190,88,14,0.94) 0%,
-        rgba(31,26,22,0.82) 55%,
-        rgba(31,26,22,0.50) 100%
+        #A34D0A 0%,
+        #1F1A16 55%,
+        #1F1A16 100%
       );
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(250,176,53,0.35) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(245,134,53,0.25) 0%, transparent 50%);
     }
 
     /* ── Search bar ── */
@@ -134,17 +143,14 @@
     .prop-grid {
       display: grid;
       grid-template-columns: 1.65fr 1fr 1fr;
-      grid-template-rows: auto auto;
       gap: 14px;
     }
-    .prop-featured { grid-row: span 2; }
 
     @media (max-width: 900px) {
       .prop-grid {
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
       }
-      .prop-featured { grid-row: span 1; }
+      .prop-featured { grid-column: span 2; }
     }
     @media (max-width: 600px) {
       .prop-grid { grid-template-columns: 1fr; }
@@ -267,15 +273,7 @@
 <!-- ═══════════════════════════════════════════
      HERO
 ════════════════════════════════════════════ -->
-<section style="position:relative;min-height:100dvh;display:flex;align-items:center;">
-  <!-- Background -->
-  <img
-    src="https://picsum.photos/seed/skyline-santiago/1600/900"
-    alt="La Serena y Coquimbo"
-    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
-  />
-  <div class="hero-overlay" style="position:absolute;inset:0;"></div>
-
+<section class="hero-bg" style="position:relative;min-height:100dvh;display:flex;align-items:center;overflow:hidden;">
   <!-- Content -->
   <div style="position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:120px 24px 60px;width:100%;">
 
@@ -411,97 +409,64 @@
 
   <div class="prop-grid">
 
-    <!-- CARD FEATURED (tall) -->
-    <div class="prop-featured card-lift" data-href="propiedad.html?id=DEMO-1" role="link" tabindex="0" style="border-radius:20px;overflow:hidden;position:relative;cursor:pointer;">
-      <img class="card-img" src="https://picsum.photos/seed/building-laserena/800/1000" alt="Edificio Borde Mar La Serena" style="width:100%;height:100%;object-fit:cover;min-height:440px;display:block;" />
+    <!-- CARD FEATURED (tall) — MP-001 -->
+    <div class="prop-featured card-lift" data-href="propiedad.html?id=MP-001" role="link" tabindex="0" style="border-radius:20px;overflow:hidden;position:relative;cursor:pointer;">
+      <img class="card-img" src="img/propiedades/bosque-oriente-1.jpg" alt="Casa en Bosque Oriente, Coquimbo" style="width:100%;height:100%;object-fit:cover;min-height:440px;display:block;" />
       <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(31,26,22,0.88) 0%, rgba(31,26,22,0.20) 50%, transparent 100%);"></div>
 
       <!-- Badges top -->
       <div style="position:absolute;top:16px;left:16px;display:flex;gap:8px;">
-        <span style="background:#F58635;color:#1F1A16;font-size:0.65rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;">OPORTUNIDAD</span>
+        <span style="background:#F58635;color:#1F1A16;font-size:0.65rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;">OFERTA</span>
       </div>
 
       <!-- Info bottom -->
       <div style="position:absolute;bottom:0;left:0;right:0;padding:24px;">
         <div class="precio-tag" style="margin-bottom:8px;">
-          <span style="color:rgba(255,255,255,0.66);font-size:0.72rem;">Desde</span>
-          <span style="color:white;font-weight:700;font-size:0.95rem;margin-left:4px;">UF 2.180</span>
+          <span style="color:white;font-weight:700;font-size:0.95rem;">$155.000.000</span>
         </div>
-        <h3 style="color:white;font-weight:800;font-size:1.25rem;line-height:1.25;margin:0 0 6px;">Edificio Borde Mar — Av. del Mar</h3>
+        <h3 style="color:white;font-weight:800;font-size:1.25rem;line-height:1.25;margin:0 0 6px;">Casa en Bosque Oriente — Coquimbo</h3>
         <div style="display:flex;align-items:center;gap:5px;color:rgba(255,255,255,0.60);font-size:0.8rem;">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Av. del Mar, La Serena
+          Bosque Oriente, Coquimbo
         </div>
         <div style="display:flex;gap:12px;margin-top:10px;">
-          <span style="color:rgba(255,255,255,0.70);font-size:0.78rem;font-weight:500;">2–3 dorm.</span>
+          <span style="color:rgba(255,255,255,0.70);font-size:0.78rem;font-weight:500;">3 dorm.</span>
           <span style="color:rgba(255,255,255,0.66);">·</span>
-          <span style="color:rgba(255,255,255,0.70);font-size:0.78rem;font-weight:500;">2 baños</span>
+          <span style="color:rgba(255,255,255,0.70);font-size:0.78rem;font-weight:500;">1 baño</span>
           <span style="color:rgba(255,255,255,0.66);">·</span>
-          <span style="color:rgba(255,255,255,0.70);font-size:0.78rem;font-weight:500;">55–78 m²</span>
+          <span style="color:rgba(255,255,255,0.70);font-size:0.78rem;font-weight:500;">Quincho</span>
         </div>
       </div>
     </div>
 
-    <!-- Card 1 -->
-    <div class="card-lift" data-href="propiedad.html?id=DEMO-2" role="link" tabindex="0" style="border-radius:20px;overflow:hidden;position:relative;cursor:pointer;">
-      <img class="card-img" src="https://picsum.photos/seed/depto-faro/600/420" alt="Departamento El Faro La Serena" style="width:100%;height:100%;object-fit:cover;min-height:220px;display:block;" />
+    <!-- Card 1 — MP-002 -->
+    <div class="card-lift" data-href="propiedad.html?id=MP-002" role="link" tabindex="0" style="border-radius:20px;overflow:hidden;position:relative;cursor:pointer;">
+      <img class="card-img" src="img/propiedades/palmas-san-ramon-1.jpg" alt="Casa en Palmas de San Ramón IV, Coquimbo" style="width:100%;height:100%;object-fit:cover;min-height:220px;display:block;" />
       <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(31,26,22,0.82) 0%,transparent 55%);"></div>
       <div style="position:absolute;top:14px;left:14px;">
-        <span style="background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.22);color:white;font-size:0.65rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;">ARRIENDO</span>
+        <span style="background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.22);color:white;font-size:0.65rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;">VENTA</span>
       </div>
       <div style="position:absolute;bottom:0;left:0;right:0;padding:16px;">
-        <div class="precio-tag" style="margin-bottom:6px;"><span style="color:white;font-weight:700;font-size:0.88rem;">UF 14 / mes</span></div>
-        <div style="color:white;font-weight:700;font-size:0.95rem;line-height:1.3;">Depto. El Faro — La Serena</div>
+        <div class="precio-tag" style="margin-bottom:6px;"><span style="color:white;font-weight:700;font-size:0.88rem;">$100.000.000</span></div>
+        <div style="color:white;font-weight:700;font-size:0.95rem;line-height:1.3;">Casa en Palmas de San Ramón IV — Coquimbo</div>
         <div style="display:flex;gap:10px;margin-top:6px;color:rgba(255,255,255,0.60);font-size:0.75rem;">
-          <span>2 dorm.</span><span>·</span><span>55 m²</span>
+          <span>4 dorm.</span><span>·</span><span>1 baño</span>
         </div>
       </div>
     </div>
 
-    <!-- Card 2 -->
-    <div class="card-lift" data-href="propiedad.html?id=DEMO-3" role="link" tabindex="0" style="border-radius:20px;overflow:hidden;position:relative;cursor:pointer;">
-      <img class="card-img" src="https://picsum.photos/seed/casa-coquimbo/600/420" alt="Casa La Herradura Coquimbo" style="width:100%;height:100%;object-fit:cover;min-height:220px;display:block;" />
+    <!-- Card 2 — MP-003 -->
+    <div class="card-lift" data-href="propiedad.html?id=MP-003" role="link" tabindex="0" style="border-radius:20px;overflow:hidden;position:relative;cursor:pointer;">
+      <img class="card-img" src="img/propiedades/cruz-de-cana-1.jpg" alt="Terreno en Cruz de Caña, Coquimbo" style="width:100%;height:100%;object-fit:cover;min-height:220px;display:block;" />
       <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(31,26,22,0.82) 0%,transparent 55%);"></div>
       <div style="position:absolute;top:14px;left:14px;">
-        <span style="background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.22);color:white;font-size:0.65rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;">ARRIENDO</span>
+        <span style="background:#F58635;color:#1F1A16;font-size:0.65rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;">CESIÓN DE DERECHOS</span>
       </div>
       <div style="position:absolute;bottom:0;left:0;right:0;padding:16px;">
-        <div class="precio-tag" style="margin-bottom:6px;"><span style="color:white;font-weight:700;font-size:0.88rem;">UF 5.900</span></div>
-        <div style="color:white;font-weight:700;font-size:0.95rem;line-height:1.3;">Casa en La Herradura — Coquimbo</div>
+        <div class="precio-tag" style="margin-bottom:6px;"><span style="color:white;font-weight:700;font-size:0.88rem;">$28.000.000</span></div>
+        <div style="color:white;font-weight:700;font-size:0.95rem;line-height:1.3;">Terreno en Cruz de Caña — Coquimbo</div>
         <div style="display:flex;gap:10px;margin-top:6px;color:rgba(255,255,255,0.60);font-size:0.75rem;">
-          <span>4 dorm.</span><span>·</span><span>198 m²</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Card 3 -->
-    <div class="card-lift" data-href="propiedad.html?id=DEMO-4" role="link" tabindex="0" style="border-radius:20px;overflow:hidden;position:relative;cursor:pointer;">
-      <img class="card-img" src="https://picsum.photos/seed/depto-penuela/600/360" alt="Departamento Peñuelas Coquimbo" style="width:100%;height:100%;object-fit:cover;min-height:200px;display:block;" />
-      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(31,26,22,0.82) 0%,transparent 55%);"></div>
-      <div style="position:absolute;top:14px;left:14px;">
-        <span style="background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.22);color:white;font-size:0.65rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;">ARRIENDO</span>
-      </div>
-      <div style="position:absolute;bottom:0;left:0;right:0;padding:16px;">
-        <div class="precio-tag" style="margin-bottom:6px;"><span style="color:white;font-weight:700;font-size:0.88rem;">UF 11 / mes</span></div>
-        <div style="color:white;font-weight:700;font-size:0.95rem;line-height:1.3;">Depto. Peñuelas — Coquimbo</div>
-        <div style="display:flex;gap:10px;margin-top:6px;color:rgba(255,255,255,0.60);font-size:0.75rem;">
-          <span>2 dorm.</span><span>·</span><span>48 m²</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Card 4 -->
-    <div class="card-lift" data-href="propiedad.html?id=DEMO-5" role="link" tabindex="0" style="border-radius:20px;overflow:hidden;position:relative;cursor:pointer;">
-      <img class="card-img" src="https://picsum.photos/seed/oficina-coquimbo/600/360" alt="Oficina Guayacán Coquimbo" style="width:100%;height:100%;object-fit:cover;min-height:200px;display:block;" />
-      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(31,26,22,0.82) 0%,transparent 55%);"></div>
-      <div style="position:absolute;top:14px;left:14px;">
-        <span style="background:#F58635;color:#1F1A16;font-size:0.65rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px;">INVERSIÓN</span>
-      </div>
-      <div style="position:absolute;bottom:0;left:0;right:0;padding:16px;">
-        <div class="precio-tag" style="margin-bottom:6px;"><span style="color:white;font-weight:700;font-size:0.88rem;">UF 870</span></div>
-        <div style="color:white;font-weight:700;font-size:0.95rem;line-height:1.3;">Oficina Guayacán — Coquimbo</div>
-        <div style="display:flex;gap:10px;margin-top:6px;color:rgba(255,255,255,0.60);font-size:0.75rem;">
-          <span>28 m²</span><span>·</span><span>Cap. Rate 6.2%</span>
+          <span>2.500 m²</span>
         </div>
       </div>
     </div>
@@ -602,7 +567,7 @@
 
 
 <!-- ═══════════════════════════════════════════
-     TESTIMONIOS
+     HERRAMIENTAS
 ════════════════════════════════════════════ -->
 <section id="herramientas" style="background:#FDF8F4;padding:72px 0 8px;">
   <div style="max-width:1280px;margin:0 auto;padding:0 24px;">
@@ -618,80 +583,6 @@
     </div>
   </div>
 </section>
-
-<section id="testimonios" style="scroll-margin-top:64px;background:#FDF8F4;padding:80px 0;">
-  <div style="max-width:1280px;margin:0 auto;padding:0 24px;">
-
-    <div style="text-align:center;margin-bottom:44px;">
-      <span class="badge-brand">Testimonios</span>
-      <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;color:#1F1A16;letter-spacing:-0.04em;margin:14px 0 0;line-height:1.1;">
-        Lo que dicen nuestros clientes <span style="display:block;font-size:0.8rem;font-weight:500;color:#655E58;letter-spacing:0;margin-top:6px">Testimonios de ejemplo</span>
-      </h2>
-    </div>
-
-    <div class="testi-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
-
-      <!-- Testi 1 -->
-      <div class="testi-card">
-        <div style="display:flex;gap:3px;margin-bottom:14px;">
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <p style="color:#1F1A16;font-size:0.92rem;line-height:1.7;margin:0 0 20px;">"Arrendé mi departamento en Av. del Mar en 18 días. El equipo de miksapropiedades manejó todo desde las fotos profesionales hasta el contrato. Realmente impecable."</p>
-        <div style="display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(245,134,53,0.08);">
-          <img src="https://ui-avatars.com/api/?name=Francisca+Moreno&background=F58635&color=1F1A16&size=40&bold=true" alt="Francisca Moreno" style="width:40px;height:40px;border-radius:50%;" />
-          <div>
-            <div style="font-weight:700;color:#1F1A16;font-size:0.85rem;">Francisca Moreno</div>
-            <div style="color:#655E58;font-size:0.75rem;">Propietaria — Av. del Mar, La Serena</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Testi 2 (featured / highlighted) -->
-      <div class="testi-card featured">
-        <div style="display:flex;gap:3px;margin-bottom:14px;">
-          <svg width="13" height="13" fill="#1F1A16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#1F1A16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#1F1A16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#1F1A16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#1F1A16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <p style="color:#1F1A16;font-size:0.92rem;line-height:1.7;margin:0 0 20px;">"Buscaba departamento para invertir y miksapropiedades me encontró una oportunidad con 6.2% de cap rate en Guayacán. El análisis financiero que hicieron fue clave para decidirme."</p>
-        <div style="display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(31,26,22,0.25);">
-          <img src="https://ui-avatars.com/api/?name=Rodrigo+Espinoza&background=fff&color=A34D0A&size=40&bold=true" alt="Rodrigo Espinoza" style="width:40px;height:40px;border-radius:50%;" />
-          <div>
-            <div style="font-weight:700;color:#1F1A16;font-size:0.85rem;">Rodrigo Espinoza</div>
-            <div style="color:#1F1A16;font-size:0.75rem;">Inversor — Guayacán, Coquimbo</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Testi 3 -->
-      <div class="testi-card">
-        <div style="display:flex;gap:3px;margin-bottom:14px;">
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg width="13" height="13" fill="#F58635" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <p style="color:#1F1A16;font-size:0.92rem;line-height:1.7;margin:0 0 20px;">"Encontré mi departamento en Peñuelas gracias a miksapropiedades. Me orientaron en cada paso del proceso y siempre respondieron rápido. Muy profesionales y cercanos."</p>
-        <div style="display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(245,134,53,0.08);">
-          <img src="https://ui-avatars.com/api/?name=Valentina+Castro&background=F58635&color=1F1A16&size=40&bold=true" alt="Valentina Castro" style="width:40px;height:40px;border-radius:50%;" />
-          <div>
-            <div style="font-weight:700;color:#1F1A16;font-size:0.85rem;">Valentina Castro</div>
-            <div style="color:#655E58;font-size:0.75rem;">Arrendataria — Peñuelas, Coquimbo</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 
 <!-- ═══════════════════════════════════════════
      CTA BANNER

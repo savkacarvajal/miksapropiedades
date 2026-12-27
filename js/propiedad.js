@@ -54,7 +54,7 @@
     a.orientacion && ['Orientación', a.orientacion],
     (a.op === 'venta' && typeof a.subsidio === 'boolean') && ['Acepta subsidio', a.subsidio ? 'Sí' : 'No'],
     a.cesionDerechos && ['Tipo de venta', 'Cesión de derechos'],
-    a.comision && ['Comisión', a.comision + '% del precio'],
+    // La comisión de corretaje no se muestra al público; es un dato interno de la agencia.
   ].filter(Boolean);
   extra.forEach(([k, v]) => $id('d-extra').appendChild(el('div', {}, [el('dt', { text: k }), el('dd', { text: v })])));
   if (!extra.length) $id('d-extra-wrap').hidden = true;
