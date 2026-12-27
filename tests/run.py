@@ -20,7 +20,7 @@ if not sys.stdout.isatty():
 
 SMOKE_QUERIES = {
     'propiedad.html': '?id=DEMO-1', 'proyecto.html': '?id=PR-1', 'letrero.html': '?id=DEMO-1',
-    'barrio.html': '?s=El%20Faro', 'comparar.html': '?ids=DEMO-1,DEMO-2',
+    'barrio.html': '?s=El%20Faro', 'comparar.html': '?ids=DEMO-1,DEMO-2', 'recorrido3d.html': '?id=MP-001',
 }
 
 

@@ -88,6 +88,7 @@
   const links = $id('d-links');
   if (a.op === 'venta') links.appendChild(el('a', { class: 'btn btn-ghost', href: 'rentabilidad.html?precio=' + encodeURIComponent(a.precio) + (a.contribuciones ? '&contrib=' + Math.round(a.contribuciones) : '') + (a.gastosComunes ? '&gc=0' : ''), text: 'Analizar como inversión' }));
   if (coordsDe(a)) links.appendChild(el('a', { class: 'btn btn-ghost', href: 'mapa.html?id=' + encodeURIComponent(a.id), text: 'Ver en el mapa' }));
+  if ((parseInt(a.dormitorios, 10) || 0) > 0) links.appendChild(el('a', { class: 'btn btn-ghost', href: 'recorrido3d.html?id=' + encodeURIComponent(a.id), title: 'Maqueta 3D ilustrativa, no es un escaneo real', text: 'Recorrido 3D' }));
   const vid = videoSeguro(a.videoUrl);
   if (vid) links.appendChild(el('a', { class: 'btn btn-ghost', href: vid, target: '_blank', rel: 'noopener noreferrer', text: 'Ver video / tour virtual' }));
   if (!links.children.length) links.hidden = true;

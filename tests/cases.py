@@ -18,6 +18,7 @@ CASES = [
     dict(name='Propiedades reales: precios, sectores, fotos, demos', page='listado.html', case='cases/reales.js'),
     dict(name='Ficha real: terreno en cesión de derechos', page='propiedad.html', query='?id=MP-003', case='cases/ficha-real-terreno.js'),
     dict(name='Ficha real: casa con precio anterior', page='propiedad.html', query='?id=MP-001', case='cases/ficha-real-casa.js'),
+    dict(name='Recorrido 3D ilustrativo', page='recorrido3d.html', query='?id=MP-001', case='cases/recorrido3d.js', timeout=15),
     dict(name='Ficha: mapa de zona referencial', page='propiedad.html', query='?id=DEMO-1', case='cases/ficha-mapa.js'),
     dict(name='Ficha: mapa con punto exacto', page='propiedad.html', query='?id=PIN-1', case='cases/ficha-mapa-exacta.js', setup='cases/setup_ficha_mapa.js'),
     dict(name='Publicar: ubicación en el mapa', page='publicar.html', case='cases/publicar-mapa.js'),

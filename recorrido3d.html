@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recorrido 3D — miksapropiedades</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://picsum.photos https://fastly.picsum.photos https://ui-avatars.com; connect-src 'self' https://mindicador.cl; object-src 'none'; base-uri 'none'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Recorrido 3D ilustrativo de una propiedad: una maqueta esquemática de sus ambientes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Recorrido 3D — miksapropiedades" />
+  <meta property="og:description" content="Recorrido 3D ilustrativo de una propiedad: una maqueta esquemática de sus ambientes." />
+  <meta property="og:locale" content="es_CL" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32" />
+  <link rel="icon" type="image/png" href="img/favicon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="img/favicon-180.png" />
+  <meta name="theme-color" content="#F58635" />
+  <link rel="preload" href="vendor/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app">
+
+<nav class="topnav" aria-label="Principal">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="topnav-in">
+    <a class="brand" href="index.html" aria-label="Miksa Propiedades, inicio"><img class="brand-logo" src="img/logo.png" width="160" height="50" alt="Miksa Propiedades" /></a>
+    <div class="tn-links"><a href="listado.html" class="nav-link">Propiedades</a><a href="proyectos.html" class="nav-link">Proyectos</a><a href="mapa.html" class="nav-link">Mapa</a><a href="herramientas.html" class="nav-link">Herramientas</a><a href="corredores.html" class="nav-link">Corredores</a><a href="blog.html" class="nav-link">Guías</a></div>
+    <div class="tn-actions">
+      <a href="favoritos.html" class="tn-fav" aria-label="Favoritos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg><b data-fav-count hidden></b></a>
+      <a href="ingresar.html" class="tn-login">Ingresar</a>
+      <a href="publicar.html" class="btn-pub">Publicar propiedad</a>
+      <button type="button" class="tn-burger" data-act="toggleMenu" aria-label="Menú" aria-expanded="false" aria-controls="mobile-menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div id="mobile-menu" hidden><a href="listado.html" class="mm-link">Propiedades</a><a href="proyectos.html" class="mm-link">Proyectos</a><a href="mapa.html" class="mm-link">Mapa</a><a href="herramientas.html" class="mm-link">Herramientas</a><a href="corredores.html" class="mm-link">Corredores</a><a href="blog.html" class="mm-link">Guías</a><a href="favoritos.html" class="mm-link">Favoritos</a></div>
+</nav>
+
+<main id="main" tabindex="-1" class="wrap">
+  <div class="crumbs"><a href="index.html">Inicio</a> › <a href="listado.html">Propiedades</a> › <span id="crumb"></span></div>
+
+  <div id="r3-nf" class="empty" hidden>
+    <h2>No encontramos esta propiedad</h2>
+    <p>Puede que haya sido eliminada, el enlace esté incompleto, o no tenga ambientes para recorrer.</p>
+    <a class="btn btn-brand" href="listado.html">Ver todas las propiedades</a>
+  </div>
+
+  <div id="r3-content" hidden>
+    <h1 class="page-title" id="r3-titulo">Recorrido 3D</h1>
+    <p class="page-sub" id="r3-sub"></p>
+    <div class="note" style="margin-bottom:18px">
+      <b>Esto es una maqueta ilustrativa</b>, generada a partir de la descripción de la propiedad (dormitorios, baños y ambientes mencionados). No es un escaneo real ni representa la distribución, tamaño ni mobiliario exactos de la casa. Para confirmar esos detalles, revisa las fotos reales y agenda una visita presencial.
+    </div>
+
+    <div class="r3d-canvas" id="r3-canvas" role="img" aria-label="Maqueta 3D ilustrativa de la propiedad, navegable arrastrando con el mouse o el dedo"></div>
+    <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0">Arrastra para mirar alrededor · Rueda o pellizca para acercar.</p>
+
+    <div class="row-btns" id="r3-rooms" style="margin-top:16px"></div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+      <a class="btn btn-ghost" id="r3-volver" href="listado.html">← Volver a la ficha</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="sf-in">
+    <p>© 2026 miksapropiedades SpA. Todos los derechos reservados.</p>
+    <div class="sf-links">
+      <a href="corredores.html" class="footer-link">Corredores</a>
+      <a href="blog.html" class="footer-link">Guías</a>
+      <a href="privacidad.html" class="footer-link">Privacidad</a>
+      <a href="terminos.html" class="footer-link">Términos</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/actions.js"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script type="module" src="js/recorrido3d.js"></script>
+</body>
+</html>
